@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#1B0033"
+    >
+
+    <title>yt-dlp Local</title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         FUNDO ANIMADO
+    ========================================== -->
+
+    <div
+        class="slime-background"
+        id="slimeBackground"
+        aria-hidden="true"
+    >
+
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <div class="blob blob-5"></div>
+
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+
+    </div>
+
+
+    <!-- =========================================
+         APLICAÇÃO
+    ========================================== -->
+
+    <div class="app-shell">
+
+
+        <!-- =====================================
+             HEADER
+        ====================================== -->
+
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <span>✦</span>
+                </div>
+
+                <div class="brand-text">
+
+                    <h1>yt-dlp<span>Local</span></h1>
+
+                    <p>
+                        Download simples e local
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTROLES -->
+
+            <div class="topbar-controls">
+
+
+                <!-- TEMA -->
+
+                <button
+                    class="icon-button"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Alternar tema"
+                    title="Alternar tema"
+                >
+
+                    <span
+                        class="theme-icon"
+                        id="themeIcon"
+                    >
+                        ☀
+                    </span>
+
+                </button>
+
+
+                <!-- ANIMAÇÃO -->
+
+                <button
+                    class="animation-toggle"
+                    id="animationToggle"
+                    type="button"
+                    aria-label="Ativar ou desativar animação"
+                    aria-pressed="true"
+                >
+
+                    <span class="animation-label">
+                        <span class="animation-symbol">
+                            ✦
+                        </span>
+
+                        Animação
+                    </span>
+
+                    <span
+                        class="toggle-switch active"
+                        id="animationSwitch"
+                    >
+
+                        <span class="toggle-knob"></span>
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             CONTEÚDO
+        ====================================== -->
+
+        <main class="main-content">
+
+
+            <!-- HERO -->
+
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <div class="status-badge">
+
+                        <span class="status-dot"></span>
+
+                        Aplicação local
+
+                    </div>
+
+
+                    <h2>
+                        Seus downloads.
+                        <span>Seu controle.</span>
+                    </h2>
+
+
+                    <p>
+                        Uma interface simples e moderna
+                        para utilizar o poder do yt-dlp.
+                    </p>
+
+                </div>
+
+
+                <div class="hero-decoration">
+
+                    <div class="orb orb-main">
+
+                        <div class="orb-inner">
+                            ↓
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 DOWNLOAD CARD
+            ================================== -->
+
+            <section class="download-card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            NOVO DOWNLOAD
+                        </span>
+
+                        <h3>
+                            Baixar conteúdo
+                        </h3>
+
+                    </div>
+
+
+                    <div class="yt-badge">
+                        yt-dlp
+                    </div>
+
+                </div>
+
+
+                <form id="downloadForm">
+
+
+                    <!-- URL -->
+
+                    <div class="form-group">
+
+                        <label for="url">
+                            URL do vídeo ou playlist
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                🔗
+                            </span>
+
+                            <input
+                                type="url"
+                                id="url"
+                                placeholder="Cole aqui o link..."
+                                autocomplete="off"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="clear-button hidden"
+                                id="clearUrl"
+                                aria-label="Limpar URL"
+                            >
+                                ×
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FORMATO + QUALIDADE -->
+
+                    <div class="form-grid">
+
+
+                        <!-- FORMATO -->
+
+                        <div class="form-group">
+
+                            <label for="format">
+                                Formato
+                            </label>
+
+                            <div class="select-wrapper">
+
+                                <span class="select-icon">
+                                    ◈
+                                </span>
+
+                                <select id="format">
+
+                                    <option value="mp4">
+                                        MP4 — Vídeo
+                                    </option>
+
+                                    <option value="mp3">
+                                        MP3 — Áudio
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- QUALIDADE -->
+
+                        <div class="form-group">
+
+                            <label for="quality">
+                                Qualidade
+                            </label>
+
+                            <div class="select-wrapper">
+
+                                <span class="select-icon">
+                                    ✦
+                                </span>
+
+                                <select id="quality">
+
+                                    <option value="best">
+                                        Melhor disponível
+                                    </option>
+
+                                    <option value="2160">
+                                        Até 2160p — 4K
+                                    </option>
+
+                                    <option value="1440">
+                                        Até 1440p
+                                    </option>
+
+                                    <option value="1080">
+                                        Até 1080p
+                                    </option>
+
+                                    <option value="720">
+                                        Até 720p
+                                    </option>
+
+                                    <option value="480">
+                                        Até 480p
+                                    </option>
+
+                                    <option value="360">
+                                        Até 360p
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOTÃO -->
+
+                    <button
+                        type="submit"
+                        class="download-button"
+                        id="downloadButton"
+                    >
+
+                        <span class="button-icon">
+                            ↓
+                        </span>
+
+                        <span>
+                            Iniciar download
+                        </span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- =================================
+                 STATUS
+            ================================== -->
+
+            <section
+                class="status-card hidden"
+                id="statusContainer"
+            >
+
+                <div class="status-header">
+
+                    <div>
+
+                        <span class="section-label">
+                            PROGRESSO
+                        </span>
+
+                        <h3>
+                            Status do download
+                        </h3>
+
+                    </div>
+
+                    <span
+                        class="status-pill"
+                        id="statusPill"
+                    >
+                        Preparando
+                    </span>
+
+                </div>
+
+
+                <div class="status-info">
+
+                    <p id="statusText">
+                        Aguardando...
+                    </p>
+
+                    <span id="progressPercentage">
+                        0%
+                    </span>
+
+                </div>
+
+
+                <div class="progress-container">
+
+                    <div
+                        class="progress-bar"
+                        id="progressBar"
+                    ></div>
+
+                </div>
+
+
+                <div
+                    class="download-error"
+                    id="errorText"
+                ></div>
+
+            </section>
+
+
+            <!-- =================================
+                 INFORMAÇÕES
+            ================================== -->
+
+            <section class="info-grid">
+
+
+                <article class="info-card">
+
+                    <div class="info-icon">
+                        ↓
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Downloads locais
+                        </h4>
+
+                        <p>
+                            Seus arquivos permanecem
+                            na sua própria máquina.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="info-card">
+
+                    <div class="info-icon">
+                        ⚡
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Simples e rápido
+                        </h4>
+
+                        <p>
+                            Interface leve utilizando
+                            Flask e JavaScript.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="info-card">
+
+                    <div class="info-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Powered by yt-dlp
+                        </h4>
+
+                        <p>
+                            O processamento é realizado
+                            pelo yt-dlp.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =================================
+                 LOCALIZAÇÃO DOS ARQUIVOS
+            ================================== -->
+
+            <section class="location-card">
+
+                <div class="location-icon">
+                    ◉
+                </div>
+
+                <div class="location-content">
+
+                    <span>
+                        ARQUIVOS SALVOS EM
+                    </span>
+
+                    <code id="downloadPath">
+                        Carregando...
+                    </code>
+
+                </div>
+
+                <div class="location-status">
+                    <span></span>
+                    Local
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer class="footer">
+
+            <p>
+                yt-dlp Local
+                <span>•</span>
+                Interface local
+            </p>
+
+            <p>
+                Feito para simplicidade.
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <script src="/app.js"></script>
+
+</body>
+
+</html>
