@@ -1,378 +1,501 @@
-# yt-dlp Local
+# ✦ yt-dlp Local
 
-> Interface web local e simplificada para downloads utilizando `yt-dlp`, com suporte a vídeo, áudio, playlists, seleção de qualidade e acompanhamento do progresso.
+Uma interface web local, moderna e simplificada para utilização do
+[yt-dlp](https://github.com/yt-dlp/yt-dlp), permitindo baixar vídeos, áudios
+e playlists através de uma interface gráfica.
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
-![Flask](https://img.shields.io/badge/Backend-Flask-green)
-![yt--dlp](https://img.shields.io/badge/Downloader-yt--dlp-red)
-![FFmpeg](https://img.shields.io/badge/Media-FFmpeg-purple)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-
----
-
-## 📋 Sumário
-
-* [Sobre o projeto](#-sobre-o-projeto)
-* [Objetivos](#-objetivos)
-* [Funcionalidades](#-funcionalidades)
-* [Tecnologias](#-tecnologias)
-* [Arquitetura](#-arquitetura)
-* [Fluxograma](#-fluxograma)
-* [Estrutura do projeto](#-estrutura-do-projeto)
-* [Requisitos](#-requisitos)
-* [Instalação](#-instalação)
-
-  * [Linux](#linux)
-  * [Windows](#windows)
-  * [macOS](#macos)
-* [Instalação do FFmpeg](#-instalação-do-ffmpeg)
-* [Instalação do projeto](#-instalação-do-projeto)
-* [Execução](#-execução)
-* [Primeiro uso](#-primeiro-uso)
-* [Pasta de downloads](#-pasta-de-downloads)
-* [Formatos e qualidades](#-formatos-e-qualidades)
-* [API](#-api)
-* [Tratamento de erros](#-tratamento-de-erros)
-* [Segurança](#-segurança)
-* [Solução de problemas](#-solução-de-problemas)
-* [Desenvolvimento](#-desenvolvimento)
-* [Roadmap](#-roadmap)
-* [Contribuição](#-contribuição)
-* [Licença](#-licença)
-* [Aviso de uso](#-aviso-de-uso)
+O projeto foi pensado para uso **local**, com foco em simplicidade,
+privacidade, facilidade de instalação e uma experiência visual moderna.
 
 ---
 
-# 📌 Sobre o projeto
+## 📌 Índice
 
-O **yt-dlp Local** é uma aplicação local que fornece uma interface web simples para utilizar o `yt-dlp` sem precisar trabalhar diretamente com comandos no terminal.
+- [Sobre o projeto](#-sobre-o-projeto)
+- [Principais recursos](#-principais-recursos)
+- [Interface e identidade visual](#-interface-e-identidade-visual)
+- [Tema claro e escuro](#-tema-claro-e-escuro)
+- [Fundo Slime / Lava Lamp](#-fundo-slime--lava-lamp)
+- [Arquitetura](#-arquitetura)
+- [Fluxograma](#-fluxograma)
+- [Tecnologias](#-tecnologias)
+- [Estrutura do projeto](#-estrutura-do-projeto)
+- [Requisitos](#-requisitos)
+- [Instalação no Linux](#-instalação-no-linux)
+- [Instalação no Windows](#-instalação-no-windows)
+- [Instalação no macOS](#-instalação-no-macos)
+- [Execução](#-execução)
+- [Configuração](#-configuração)
+- [API](#-api)
+- [Diretório de downloads](#-diretório-de-downloads)
+- [FFmpeg](#-ffmpeg)
+- [Validação e segurança](#-validação-e-segurança)
+- [Tratamento de erros](#-tratamento-de-erros)
+- [Solução de problemas](#-solução-de-problemas)
+- [Testes](#-testes)
+- [Performance](#-performance)
+- [Acessibilidade](#-acessibilidade)
+- [Roadmap](#-roadmap)
+- [Contribuição](#-contribuição)
+- [Reportando problemas](#-reportando-problemas)
+- [Licença](#-licença)
+- [Uso responsável](#-uso-responsável)
 
-A aplicação é dividida em duas partes:
+---
+
+# 🎯 Sobre o projeto
+
+O **yt-dlp Local** funciona como uma camada visual sobre o `yt-dlp`.
+
+Em vez de executar comandos manualmente no terminal, o usuário acessa uma
+interface web local, cola a URL do conteúdo, escolhe o formato e a qualidade
+e inicia o download.
+
+### Fluxo básico
 
 ```text
-┌─────────────────────────────────────────────┐
-│                  FRONTEND                   │
-│                                             │
-│ HTML + CSS + JavaScript                     │
-│                                             │
-│ • URL                                       │
-│ • Formato                                   │
-│ • Qualidade                                 │
-│ • Botão de download                         │
-│ • Status / progresso                        │
-└──────────────────────┬──────────────────────┘
-                       │
-                       │ HTTP / JSON
-                       ▼
-┌─────────────────────────────────────────────┐
-│                  BACKEND                    │
-│                                             │
-│ Python + Flask                              │
-│                                             │
-│ • Validação                                │
-│ • Jobs                                      │
-│ • yt-dlp                                   │
-│ • FFmpeg                                   │
-│ • Controle de downloads                    │
-└──────────────────────┬──────────────────────┘
-                       │
-                       ▼
-┌─────────────────────────────────────────────┐
-│              DOWNLOADS_YTDLP                │
-│                                             │
-│ • vídeos                                    │
-│ • áudios                                    │
-│ • playlists                                 │
-└─────────────────────────────────────────────┘
-```
-
-O projeto foi pensado principalmente para **uso local**, sem necessidade de servidor externo, banco de dados ou serviços de terceiros.
-
----
-
-# 🎯 Objetivos
-
-O projeto busca oferecer uma experiência simples:
-
-1. Abrir a aplicação no navegador.
-2. Colar uma URL.
-3. Escolher vídeo ou áudio.
-4. Escolher a qualidade.
-5. Iniciar o download.
-6. Acompanhar o progresso.
-7. Encontrar o arquivo automaticamente na pasta de downloads.
-
----
-
-# ✨ Funcionalidades
-
-## Atualmente
-
-* [x] Interface web local
-* [x] Campo para URL
-* [x] Download de vídeos
-* [x] Download de áudio
-* [x] MP4
-* [x] MP3
-* [x] Melhor qualidade disponível
-* [x] 1080p
-* [x] 720p
-* [x] 480p
-* [x] 360p
-* [x] Suporte a playlists pelo yt-dlp
-* [x] Barra de progresso
-* [x] Status do download
-* [x] Tratamento de erros
-* [x] Verificação do FFmpeg
-* [x] Criação automática da pasta de downloads
-* [x] API REST local
-* [x] Execução em `127.0.0.1`
-
-## Planejado
-
-* [ ] Preview do vídeo
-* [ ] Thumbnail
-* [ ] Título antes do download
-* [ ] Duração
-* [ ] Fila de downloads
-* [ ] Cancelamento
-* [ ] Pausar/retomar
-* [ ] Histórico
-* [ ] Download simultâneo
-* [ ] Configuração da pasta de destino
-* [ ] Qualidade 1440p
-* [ ] Qualidade 2160p
-* [ ] Seleção de bitrate do MP3
-* [ ] Interface de configurações
-* [ ] Tema claro/escuro
-* [ ] Empacotamento para `.exe`
-* [ ] Empacotamento para Linux
-* [ ] Empacotamento para macOS
-* [ ] Atualização automática do yt-dlp
-* [ ] Logs detalhados
-* [ ] Testes automatizados
-
----
-
-# 🛠 Tecnologias
-
-## Backend
-
-* Python
-* Flask
-* yt-dlp
-* FFmpeg
-* Threading
-
-## Frontend
-
-* HTML5
-* CSS3
-* JavaScript
-* Fetch API
-
-## Comunicação
-
-```text
-Frontend
-   │
-   │ HTTP
-   │ JSON
-   ▼
-Flask API
+┌──────────────────────────────────────────────┐
+│                  yt-dlp Local                │
+├──────────────────────────────────────────────┤
+│                                              │
+│  URL do vídeo ou playlist                    │
+│  ┌────────────────────────────────────────┐  │
+│  │ https://exemplo.com/video              │  │
+│  └────────────────────────────────────────┘  │
+│                                              │
+│  Formato             Qualidade               │
+│  ┌──────────────┐    ┌──────────────────┐    │
+│  │ MP4 - Vídeo  │    │ Melhor disponível│    │
+│  └──────────────┘    └──────────────────┘    │
+│                                              │
+│  ┌────────────────────────────────────────┐  │
+│  │         ↓  Iniciar download         →  │  │
+│  └────────────────────────────────────────┘  │
+│                                              │
+└──────────────────────────────────────────────┘
 ```
 
 ---
 
-# 🏗 Arquitetura
+# ✨ Principais recursos
 
-A aplicação segue uma arquitetura simples:
+## 🎬 Downloads
+
+- Download de vídeos.
+- Download de áudio.
+- Suporte a playlists.
+- Escolha do formato.
+- Escolha da qualidade.
+- Melhor qualidade disponível.
+- Qualidades específicas.
+- Processamento utilizando `yt-dlp`.
+- Conversão/processamento utilizando `FFmpeg` quando necessário.
+- Área de feedback e status.
+- Diretório dedicado para os arquivos baixados.
+
+## 🎞️ Formatos
+
+A interface pode oferecer:
+
+- MP4 — vídeo.
+- MP3 — áudio.
+
+O suporte a outros formatos pode ser adicionado posteriormente.
+
+## 📺 Qualidades
+
+A interface pode disponibilizar:
+
+- Melhor disponível.
+- 2160p / 4K.
+- 1440p.
+- 1080p.
+- 720p.
+- 480p.
+- 360p.
+
+A disponibilidade real depende do conteúdo e dos formatos oferecidos pela
+fonte.
+
+---
+
+# 🎨 Interface e identidade visual
+
+A interface utiliza uma identidade visual inspirada em:
 
 ```text
-                    ┌───────────────┐
-                    │   Browser     │
-                    └───────┬───────┘
-                            │
-                            │ HTTP
-                            ▼
-                    ┌───────────────┐
-                    │    Flask      │
-                    │     API       │
-                    └───────┬───────┘
-                            │
-                    ┌───────▼───────┐
-                    │  Downloader   │
-                    │    Python     │
-                    └───────┬───────┘
-                            │
-                  ┌─────────┴─────────┐
-                  ▼                   ▼
-             ┌─────────┐       ┌─────────┐
-             │ yt-dlp  │       │ FFmpeg  │
-             └────┬────┘       └────┬────┘
-                  │                 │
-                  └────────┬────────┘
-                           ▼
-                  ┌────────────────┐
-                  │ Downloads_YTDLP│
-                  └────────────────┘
+NEON + CYBER + SLIME + LAVA LAMP
+```
+
+A proposta é criar uma aplicação:
+
+- moderna;
+- limpa;
+- minimalista;
+- tecnológica;
+- fluida;
+- visualmente marcante;
+- sem excesso de elementos.
+
+## 🎨 Paleta oficial
+
+| Nome | HEX | Uso |
+|---|---|---|
+| Roxo Neon | `#BF00FF` | Ações, bordas e destaques |
+| Rosa Neon | `#FF4FD8` | Destaques secundários e gradientes |
+| Roxo Muito Escuro | `#1B0033` | Fundo do tema escuro |
+| Roxo Intermediário | `#2E0A4F` | Cards e superfícies |
+| Branco Lilás | `#F8F2FF` | Texto e superfícies do tema claro |
+
+### Variáveis CSS sugeridas
+
+```css
+:root {
+    --primary: #BF00FF;
+    --secondary: #FF4FD8;
+    --background-dark: #1B0033;
+    --surface-dark: #2E0A4F;
+    --light: #F8F2FF;
+}
+```
+
+---
+
+# 🌙 Tema claro e escuro
+
+A aplicação possui suporte a:
+
+```text
+☀️ Tema claro
+🌙 Tema escuro
+```
+
+A troca de tema deve ocorrer sem recarregar a página.
+
+O CSS utiliza variáveis para permitir que os componentes se adaptem
+automaticamente.
+
+Exemplo:
+
+```css
+:root {
+    --background: #F8F2FF;
+    --surface: #ffffff;
+    --text: #1B0033;
+}
+
+[data-theme="dark"] {
+    --background: #1B0033;
+    --surface: #2E0A4F;
+    --text: #F8F2FF;
+}
+```
+
+## 💾 Persistência
+
+A preferência do usuário pode ser armazenada no `localStorage`.
+
+Exemplo:
+
+```text
+localStorage
+│
+├── theme
+│   └── dark
+│
+└── slimeAnimation
+    └── true
+```
+
+Dessa forma, a preferência continua disponível após fechar e abrir novamente
+o navegador.
+
+---
+
+# 🫧 Fundo Slime / Lava Lamp
+
+O fundo da aplicação possui um efeito visual orgânico inspirado em uma
+lâmpada de lava.
+
+O efeito é construído com elementos posicionados no fundo e utiliza:
+
+- gradientes;
+- blur;
+- transparência;
+- glow;
+- `transform`;
+- escala;
+- rotação;
+- movimentação;
+- animações CSS;
+- diferentes velocidades;
+- diferentes trajetórias.
+
+Exemplo conceitual:
+
+```text
+                 ╭──────────╮
+              ╭──╯  SLIME   ╰──╮
+             ╱                  ╲
+            │       ●            │
+            │   ╭──────╮         │
+            │  ╱        ╲        │
+            │ │          │       │
+            │  ╲   ●    ╱        │
+            │   ╰──────╯         │
+            │                    │
+             ╲                  ╱
+              ╰────────────────╯
+```
+
+O objetivo não é criar uma animação pesada, mas um movimento suave e
+discreto que complemente a interface.
+
+---
+
+# 🎞️ Controle da animação
+
+A animação vem **ativada por padrão**.
+
+O usuário pode desativá-la através de um interruptor na interface.
+
+Exemplo:
+
+```text
+┌────────────────────────┐
+│ ✦ Animação      ●───── │
+└────────────────────────┘
+```
+
+Quando desativada:
+
+```text
+┌────────────────────────┐
+│ ✦ Animação      ─────● │
+└────────────────────────┘
+```
+
+O estado pode ser controlado adicionando uma classe ao documento:
+
+```css
+.animations-disabled .blob {
+    animation-play-state: paused !important;
+}
+```
+
+Também é possível utilizar:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+    .blob {
+        animation: none;
+    }
+}
+```
+
+---
+
+# 🏗️ Arquitetura
+
+O projeto segue uma arquitetura simples separando apresentação e
+processamento.
+
+```text
+┌──────────────────────────────┐
+│          NAVEGADOR           │
+│                              │
+│       HTML / CSS / JS        │
+└──────────────┬───────────────┘
+               │
+               │ HTTP / JSON
+               ▼
+┌──────────────────────────────┐
+│          BACKEND             │
+│                              │
+│       Python + Flask         │
+│                              │
+│  ┌────────────────────────┐  │
+│  │ API de Download        │  │
+│  │ API de Status          │  │
+│  │ Health Check           │  │
+│  └────────────────────────┘  │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│            yt-dlp            │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│            FFmpeg            │
+│                              │
+│ Conversão / processamento    │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│       Downloads_YTDLP        │
+│                              │
+│       Arquivos finais        │
+└──────────────────────────────┘
 ```
 
 ---
 
 # 🔄 Fluxograma
 
-```text
-                    INÍCIO
-                       │
-                       ▼
-              ┌─────────────────┐
-              │ Abrir aplicação │
-              └────────┬────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │ Inserir URL     │
-              └────────┬────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │ URL válida?     │
-              └──────┬─────┬────┘
-                     │     │
-                    NÃO   SIM
-                     │     │
-                     ▼     ▼
-                ┌──────┐ ┌───────────────┐
-                │ Erro │ │ Escolher      │
-                └──────┘ │ formato       │
-                         └───────┬───────┘
-                                 │
-                                 ▼
-                         ┌───────────────┐
-                         │ Escolher      │
-                         │ qualidade     │
-                         └───────┬───────┘
-                                 │
-                                 ▼
-                         ┌───────────────┐
-                         │ Iniciar job   │
-                         └───────┬───────┘
-                                 │
-                                 ▼
-                         ┌───────────────┐
-                         │ Verificar     │
-                         │ FFmpeg        │
-                         └───────┬───────┘
-                                 │
-                         ┌───────┴───────┐
-                         │               │
-                        NÃO             SIM
-                         │               │
-                         ▼               ▼
-                     ┌───────┐    ┌─────────────┐
-                     │ Erro  │    │ Executar    │
-                     └───────┘    │ yt-dlp      │
-                                  └──────┬──────┘
-                                         │
-                                         ▼
-                                  ┌─────────────┐
-                                  │ Atualizar   │
-                                  │ progresso   │
-                                  └──────┬──────┘
-                                         │
-                                         ▼
-                                  ┌─────────────┐
-                                  │ Download    │
-                                  │ concluído?  │
-                                  └──────┬──────┘
-                                         │
-                                    ┌────┴────┐
-                                   NÃO      SIM
-                                    │        │
-                                    └───┐    ▼
-                                        │  ┌──────────┐
-                                        │  │ Arquivo  │
-                                        │  │ salvo    │
-                                        │  └────┬─────┘
-                                        │       │
-                                        └───────┤
-                                                ▼
-                                              FIM
+```mermaid
+flowchart TD
+
+    A[Usuário abre a aplicação] --> B[Interface Web]
+
+    B --> C[Colar URL]
+
+    C --> D[Escolher formato]
+
+    D --> E[Escolher qualidade]
+
+    E --> F[Clicar em Iniciar Download]
+
+    F --> G{URL válida?}
+
+    G -- Não --> H[Exibir erro]
+
+    G -- Sim --> I[Criar tarefa de download]
+
+    I --> J[yt-dlp]
+
+    J --> K{FFmpeg necessário?}
+
+    K -- Sim --> L[FFmpeg]
+
+    K -- Não --> M[Processamento]
+
+    L --> M
+
+    M --> N[Salvar em Downloads_YTDLP]
+
+    N --> O[Atualizar progresso]
+
+    O --> P{Download concluído?}
+
+    P -- Não --> O
+
+    P -- Sim --> Q[Exibir Download Concluído]
 ```
+
+---
+
+# 🧩 Tecnologias
+
+## Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+- CSS Variables
+- CSS Animations
+- Fetch API
+- LocalStorage
+- Responsive Design
+
+## Backend
+
+- Python 3.10+
+- Flask
+- yt-dlp
+
+## Processamento
+
+- FFmpeg
+
+## Testes
+
+- pytest
 
 ---
 
 # 📁 Estrutura do projeto
 
+Estrutura recomendada:
+
 ```text
 yt-dlp-local/
 │
-├── backend/
-│   │
-│   ├── app.py
-│   │
-│   ├── downloader.py
-│   │
-│   └── requirements.txt
-│
-├── frontend/
-│   │
-│   ├── index.html
-│   │
-│   ├── style.css
-│   │
-│   └── app.js
-│
-├── downloads/
-│
+├── README.md
+├── LICENSE
+├── requirements.txt
 ├── .gitignore
 │
-└── README.md
+├── backend/
+│   ├── __init__.py
+│   ├── app.py
+│   ├── downloader.py
+│   ├── config.py
+│   └── utils.py
+│
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+│
+├── docs/
+│   ├── architecture.md
+│   └── screenshots/
+│       ├── dark.png
+│       ├── light.png
+│       └── slime.png
+│
+├── tests/
+│   ├── test_api.py
+│   └── test_downloader.py
+│
+└── Downloads_YTDLP/
 ```
 
-> A pasta `downloads/` é opcional no repositório. A implementação atual cria automaticamente `Downloads_YTDLP` na HOME do usuário.
+A pasta `Downloads_YTDLP` pode ser criada automaticamente durante a
+inicialização.
 
 ---
 
-# 💻 Requisitos
+# 📦 Requisitos
 
-## Mínimos
+Antes de executar o projeto, tenha instalado:
 
-| Requisito | Versão                        |
-| --------- | ----------------------------- |
-| Python    | 3.11+                         |
-| Flask     | 3.x+                          |
-| yt-dlp    | versão atual                  |
-| FFmpeg    | versão compatível             |
-| Navegador | Chrome, Firefox, Edge, Safari |
-| RAM       | 2 GB+                         |
-| Internet  | Necessária                    |
+### Obrigatórios
 
-Recomenda-se utilizar um ambiente virtual Python para manter as dependências do projeto isoladas do restante do sistema.
+- Python 3.10 ou superior.
+- pip.
+- yt-dlp.
+- FFmpeg.
+
+### Recomendados
+
+- Git.
+- Navegador moderno.
+- Ambiente virtual Python.
+- pytest para testes.
 
 ---
 
-# 📥 Instalação
+# 🐧 Instalação no Linux
 
-# Linux
-
-## 1. Atualizar o sistema
+## 1. Atualizar os pacotes
 
 Ubuntu/Debian:
 
 ```bash
 sudo apt update
-sudo apt upgrade -y
 ```
 
 ## 2. Instalar Python
 
 ```bash
-sudo apt install python3 python3-pip python3-venv -y
+sudo apt install python3 python3-pip python3-venv
 ```
 
-Verifique:
+Verificar:
 
 ```bash
 python3 --version
@@ -381,13 +504,11 @@ pip3 --version
 
 ## 3. Instalar FFmpeg
 
-Em distribuições baseadas em Debian/Ubuntu:
-
 ```bash
-sudo apt install ffmpeg -y
+sudo apt install ffmpeg
 ```
 
-Verifique:
+Verificar:
 
 ```bash
 ffmpeg -version
@@ -396,10 +517,175 @@ ffmpeg -version
 ## 4. Clonar o projeto
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
+git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
+```
+
+```bash
+cd yt-dlp-local
+```
+
+## 5. Criar ambiente virtual
+
+```bash
+python3 -m venv .venv
+```
+
+## 6. Ativar ambiente virtual
+
+```bash
+source .venv/bin/activate
+```
+
+## 7. Instalar dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+## 8. Executar
+
+```bash
+python3 backend/app.py
+```
+
+A aplicação deverá estar disponível em:
+
+```text
+http://127.0.0.1:5000
+```
+
+---
+
+# 🪟 Instalação no Windows
+
+## 1. Instalar Python
+
+Instale Python 3.10 ou superior.
+
+Durante a instalação, marque:
+
+```text
+☑ Add Python to PATH
+```
+
+Verifique:
+
+```powershell
+python --version
+```
+
+## 2. Instalar FFmpeg
+
+Com `winget`:
+
+```powershell
+winget install Gyan.FFmpeg
+```
+
+Verifique:
+
+```powershell
+ffmpeg -version
+```
+
+Se o comando não for encontrado imediatamente, feche e abra novamente o
+terminal.
+
+## 3. Clonar o projeto
+
+```powershell
+git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
+```
+
+```powershell
+cd yt-dlp-local
+```
+
+## 4. Criar ambiente virtual
+
+```powershell
+python -m venv .venv
+```
+
+## 5. Ativar
+
+PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Se houver bloqueio de execução:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
 Depois:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+## 6. Instalar dependências
+
+```powershell
+pip install -r requirements.txt
+```
+
+## 7. Executar
+
+```powershell
+python backend/app.py
+```
+
+Acesse:
+
+```text
+http://127.0.0.1:5000
+```
+
+---
+
+# 🍎 Instalação no macOS
+
+## 1. Instalar Homebrew
+
+Caso ainda não possua:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+## 2. Instalar Python
+
+```bash
+brew install python
+```
+
+Verificar:
+
+```bash
+python3 --version
+```
+
+## 3. Instalar FFmpeg
+
+```bash
+brew install ffmpeg
+```
+
+Verificar:
+
+```bash
+ffmpeg -version
+```
+
+## 4. Clonar o projeto
+
+```bash
+git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
+```
 
 ```bash
 cd yt-dlp-local
@@ -420,18 +706,16 @@ source .venv/bin/activate
 ## 7. Instalar dependências
 
 ```bash
-pip install --upgrade pip
-pip install -r backend/requirements.txt
+pip install -r requirements.txt
 ```
 
 ## 8. Executar
 
 ```bash
-cd backend
-python app.py
+python3 backend/app.py
 ```
 
-Abra no navegador:
+Acesse:
 
 ```text
 http://127.0.0.1:5000
@@ -439,366 +723,106 @@ http://127.0.0.1:5000
 
 ---
 
-# 🪟 Windows
+# ⚡ Quick Start
 
-## 1. Instalar Python
+Se Python e FFmpeg já estiverem instalados:
 
-Instale Python 3.11 ou superior.
+## Linux/macOS
 
-Durante a instalação, marque:
-
-```text
-Add Python to PATH
-```
-
-Verifique:
-
-```powershell
-python --version
-```
-
----
-
-## 2. Instalar FFmpeg
-
-Instale uma distribuição compilada do FFmpeg e coloque os executáveis no PATH do Windows.
-
-Depois abra um novo PowerShell e execute:
-
-```powershell
-ffmpeg -version
-```
-
-Se aparecer a versão do FFmpeg, a instalação está correta.
-
----
-
-## 3. Obter o projeto
-
-```powershell
-git clone <URL_DO_REPOSITORIO>
-```
-
-Entre na pasta:
-
-```powershell
+```bash
+git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
 cd yt-dlp-local
-```
-
----
-
-## 4. Criar ambiente virtual
-
-```powershell
-python -m venv .venv
-```
-
----
-
-## 5. Ativar ambiente
-
-PowerShell:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-CMD:
-
-```cmd
-.venv\Scripts\activate.bat
-```
-
----
-
-## 6. Instalar dependências
-
-```powershell
-python -m pip install --upgrade pip
-python -m pip install -r backend\requirements.txt
-```
-
----
-
-## 7. Executar
-
-```powershell
-cd backend
-python app.py
-```
-
-Abra:
-
-```text
-http://127.0.0.1:5000
-```
-
----
-
-## ⚠️ Problema com PowerShell
-
-Se o PowerShell bloquear o script de ativação, você pode executar o Python do ambiente diretamente:
-
-```powershell
-.venv\Scripts\python.exe backend\app.py
-```
-
-Isso evita depender da ativação do ambiente.
-
----
-
-# 🍎 macOS
-
-## 1. Verificar Python
-
-```bash
-python3 --version
-```
-
-Caso não esteja instalado, instale uma versão recente do Python.
-
----
-
-## 2. Instalar FFmpeg
-
-Se estiver utilizando Homebrew:
-
-```bash
-brew install ffmpeg
-```
-
-Verifique:
-
-```bash
-ffmpeg -version
-```
-
----
-
-## 3. Obter o projeto
-
-```bash
-git clone <URL_DO_REPOSITORIO>
-```
-
-Entre:
-
-```bash
-cd yt-dlp-local
-```
-
----
-
-## 4. Criar ambiente virtual
-
-```bash
-python3 -m venv .venv
-```
-
----
-
-## 5. Ativar
-
-```bash
-source .venv/bin/activate
-```
-
----
-
-## 6. Instalar dependências
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r backend/requirements.txt
-```
-
----
-
-## 7. Executar
-
-```bash
-cd backend
-python app.py
-```
-
-Abra:
-
-```text
-http://127.0.0.1:5000
-```
-
----
-
-# 🎞 Instalação do FFmpeg
-
-O FFmpeg é especialmente importante para:
-
-* juntar vídeo e áudio;
-* converter formatos;
-* extrair áudio;
-* gerar MP3;
-* produzir MP4 quando vídeo e áudio são baixados separadamente.
-
-## Verificação
-
-Execute:
-
-```bash
-ffmpeg -version
-```
-
-Se funcionar:
-
-```text
-ffmpeg version ...
-```
-
-O sistema está pronto.
-
-Se aparecer algo como:
-
-```text
-command not found: ffmpeg
-```
-
-ou no Windows:
-
-```text
-'ffmpeg' is not recognized...
-```
-
-o executável não está instalado ou não está disponível no `PATH`.
-
----
-
-# 📦 Instalação do yt-dlp
-
-O projeto utiliza a biblioteca Python:
-
-```text
-yt-dlp
-```
-
-Ela é instalada pelo:
-
-```bash
-pip install -r backend/requirements.txt
-```
-
-Também é possível instalar o executável do yt-dlp separadamente, mas isso não é necessário para a versão atual do projeto, pois o backend utiliza a biblioteca Python.
-
-Para verificar a versão instalada:
-
-```bash
-python -m pip show yt-dlp
-```
-
----
-
-# 🚀 Instalação do projeto
-
-Depois que Python e FFmpeg estiverem configurados:
-
-```bash
-git clone <URL_DO_REPOSITORIO>
-
-cd yt-dlp-local
-```
-
-Crie o ambiente:
-
-### Linux/macOS
-
-```bash
 python3 -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
+python3 backend/app.py
 ```
 
-### Windows
+## Windows
 
 ```powershell
+git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
+cd yt-dlp-local
 python -m venv .venv
 .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python backend/app.py
 ```
 
-Instale:
+Depois abra:
 
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r backend/requirements.txt
+```text
+http://127.0.0.1:5000
 ```
 
 ---
 
 # ▶️ Execução
 
-Entre no backend:
+## Linux/macOS
 
 ```bash
-cd backend
+source .venv/bin/activate
+python3 backend/app.py
 ```
 
-Execute:
+## Windows
+
+```powershell
+.venv\Scripts\Activate.ps1
+python backend/app.py
+```
+
+Para sair do ambiente virtual:
 
 ```bash
-python app.py
-```
-
-O terminal deverá apresentar algo semelhante a:
-
-```text
-==================================================
-yt-dlp Local
-==================================================
-Pasta de downloads: /home/usuario/Downloads_YTDLP
-FFmpeg: OK
-Servidor: http://127.0.0.1:5000
-==================================================
-```
-
-Abra:
-
-```text
-http://127.0.0.1:5000
+deactivate
 ```
 
 ---
 
-# 🌐 Acesso
+# ⚙️ Configuração
 
-Por padrão, o servidor utiliza:
+As configurações podem ser centralizadas em:
 
 ```text
-127.0.0.1:5000
+backend/config.py
 ```
 
-Isso significa que a aplicação foi configurada para ser acessível apenas localmente.
+Exemplo:
 
-## Por que não utilizar `0.0.0.0`?
+```python
+from pathlib import Path
 
-Porque esta aplicação foi projetada inicialmente para uso local.
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-Não é recomendável expor diretamente o servidor Flask para a Internet sem adicionar:
+DOWNLOAD_DIR = BASE_DIR / "Downloads_YTDLP"
 
-* autenticação;
-* autorização;
-* HTTPS;
-* limitação de requisições;
-* validação de entrada;
-* gerenciamento de processos;
-* proteção contra abuso.
+HOST = "127.0.0.1"
+
+PORT = 5000
+```
+
+Uma configuração mais avançada pode permitir:
+
+```text
+DOWNLOAD_DIR
+HOST
+PORT
+MAX_CONCURRENT_DOWNLOADS
+DEFAULT_FORMAT
+DEFAULT_QUALITY
+```
 
 ---
 
-# 📂 Pasta de downloads
+# 📂 Diretório de downloads
 
-A aplicação cria automaticamente:
+A aplicação utiliza uma pasta dedicada:
 
 ```text
-Downloads_YTDLP
+Downloads_YTDLP/
 ```
-
-na pasta HOME do usuário.
 
 Exemplos:
 
@@ -820,91 +844,19 @@ Exemplos:
 C:\Users\Usuario\Downloads_YTDLP
 ```
 
-A aplicação não precisa criar manualmente essa pasta.
+A pasta deve ser criada automaticamente caso ainda não exista.
 
----
+Exemplo:
 
-# 🎥 Formatos
-
-## MP4
-
-Selecionando:
-
-```text
-Formato: MP4
-```
-
-o sistema utiliza vídeo + áudio e solicita ao FFmpeg a combinação/conversão necessária.
-
----
-
-## MP3
-
-Selecionando:
-
-```text
-Formato: MP3
-```
-
-o yt-dlp baixa o melhor áudio disponível e o FFmpeg realiza a conversão para MP3.
-
----
-
-# 📺 Qualidade
-
-Atualmente:
-
-```text
-Melhor disponível
-1080p
-720p
-480p
-360p
-```
-
-A seleção não significa necessariamente que a fonte possui exatamente aquela resolução.
-
-Por exemplo:
-
-```text
-Até 1080p
-```
-
-significa que o sistema tenta selecionar a melhor combinação disponível sem ultrapassar 1080p.
-
----
-
-# 📋 Playlists
-
-URLs de playlists podem ser processadas pelo yt-dlp.
-
-Exemplo conceitual:
-
-```text
-Playlist
-   │
-   ├── Vídeo 01
-   ├── Vídeo 02
-   ├── Vídeo 03
-   ├── Vídeo 04
-   └── ...
-```
-
-O projeto pode evoluir posteriormente para mostrar:
-
-```text
-Download
-
-████████████████░░░░ 80%
-
-4 / 5 vídeos
+```python
+DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
 ```
 
 ---
 
 # 🔌 API
 
-A aplicação possui uma API REST simples.
+O frontend conversa com o backend através de HTTP/JSON.
 
 ---
 
@@ -920,13 +872,14 @@ Exemplo:
 {
     "status": "ok",
     "ffmpeg": true,
+    "ytdlp": true,
     "download_directory": "/home/user/Downloads_YTDLP"
 }
 ```
 
 ---
 
-# ⬇️ Criar download
+# ⬇️ Iniciar download
 
 ```http
 POST /api/download
@@ -942,35 +895,36 @@ Body:
 }
 ```
 
-Resposta:
+Resposta esperada:
 
 ```json
 {
-    "success": true,
-    "job_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    "job_id": "abc123",
+    "status": "queued"
 }
 ```
 
 ---
 
-# 📊 Consultar download
+# 📊 Status do download
 
 ```http
 GET /api/download/<job_id>
 ```
 
-Resposta possível:
+Exemplo:
 
 ```json
 {
-    "id": "xxxxxxxx",
+    "job_id": "abc123",
     "status": "downloading",
-    "progress": 62.4,
-    "error": null
+    "progress": 45.2,
+    "speed": "4.2MiB/s",
+    "eta": "00:31"
 }
 ```
 
-Estados possíveis:
+Possíveis estados:
 
 ```text
 queued
@@ -979,242 +933,287 @@ downloading
 processing
 completed
 error
+cancelled
 ```
 
 ---
 
-# 📁 Listar arquivos
+# 🧠 Fluxo interno do download
 
-```http
-GET /api/files
-```
-
-Resposta:
-
-```json
-{
-    "directory": "/home/user/Downloads_YTDLP",
-    "files": [
-        {
-            "name": "video.mp4",
-            "size": 123456789
-        }
-    ]
-}
+```text
+POST /api/download
+        │
+        ▼
+Validar dados
+        │
+        ▼
+Validar URL
+        │
+        ▼
+Criar Job
+        │
+        ▼
+yt-dlp
+        │
+        ├──────────────┐
+        │              │
+        ▼              ▼
+   Download       FFmpeg
+        │              │
+        └──────┬───────┘
+               ▼
+       Downloads_YTDLP
+               │
+               ▼
+       Atualizar status
+               │
+               ▼
+           Frontend
 ```
 
 ---
 
-# ⚙️ Fluxo de uma requisição
+# 🛡️ Validação e segurança
 
-Quando o usuário clica em:
+O projeto foi pensado inicialmente para execução local.
+
+O servidor deve utilizar:
 
 ```text
-[ Iniciar download ]
+127.0.0.1
 ```
 
-acontece:
+em vez de disponibilizar a API publicamente.
+
+## Não executar comandos arbitrários
+
+O backend não deve montar comandos de shell diretamente com dados fornecidos
+pelo usuário.
+
+Evite:
+
+```python
+os.system(user_input)
+```
+
+e:
+
+```python
+subprocess.run(user_input, shell=True)
+```
+
+Prefira argumentos estruturados:
+
+```python
+subprocess.run(
+    [
+        "yt-dlp",
+        "--format",
+        format_value,
+        url
+    ],
+    check=True
+)
+```
+
+Sempre valide e normalize os parâmetros recebidos.
+
+---
+
+# 🔗 Validação de URL
+
+O backend deve verificar:
+
+- URL vazia;
+- formato inválido;
+- protocolo;
+- domínio quando aplicável;
+- caracteres inesperados;
+- parâmetros de download permitidos.
+
+Fluxo:
 
 ```text
-1. JavaScript coleta formulário
-          │
-          ▼
-2. POST /api/download
-          │
-          ▼
-3. Flask valida os dados
-          │
-          ▼
-4. Cria job_id
-          │
-          ▼
-5. Inicia thread
-          │
-          ▼
-6. yt-dlp inicia download
-          │
-          ▼
-7. progress_hook()
-          │
-          ▼
-8. Estado do job atualizado
-          │
-          ▼
-9. Frontend consulta /api/download/<id>
-          │
-          ▼
-10. Barra de progresso atualizada
-          │
-          ▼
-11. Download finalizado
+URL recebida
+     │
+     ▼
+URL vazia?
+ ┌───┴────┐
+Sim       Não
+ │         │
+ ▼         ▼
+Erro    Validar URL
+           │
+           ▼
+        URL válida?
+        ┌───┴────┐
+       Não       Sim
+        │         │
+        ▼         ▼
+       Erro     yt-dlp
 ```
 
 ---
 
-# ❌ Tratamento de erros
+# ⚠️ FFmpeg
 
-O backend trata situações como:
+O FFmpeg é importante para operações como:
 
-### URL vazia
+- conversão de áudio;
+- geração de MP3;
+- mesclagem de vídeo e áudio;
+- processamento de streams separados;
+- conversão de formatos.
 
-```text
-Informe a URL do vídeo ou playlist.
-```
-
-### URL inválida
-
-```text
-URL inválida.
-```
-
-### Formato inválido
-
-```text
-Formato inválido.
-```
-
-### Qualidade inválida
-
-```text
-Qualidade inválida.
-```
-
-### FFmpeg ausente
-
-```text
-FFmpeg não foi encontrado.
-Instale o FFmpeg e adicione-o ao PATH.
-```
-
-### Erro do yt-dlp
-
-O erro retornado pelo yt-dlp é armazenado no job:
-
-```json
-{
-    "status": "error",
-    "error": "..."
-}
-```
-
----
-
-# 🧪 Verificação da instalação
-
-Antes de testar pela interface, execute:
-
-```bash
-python --version
-```
-
-Depois:
+Verifique:
 
 ```bash
 ffmpeg -version
 ```
 
-Depois:
+Se estiver ausente, o backend deve informar uma mensagem clara.
 
-```bash
-python -m pip show flask
-```
-
-E:
-
-```bash
-python -m pip show yt-dlp
-```
-
-Todos devem retornar informações válidas.
-
----
-
-# 🔍 Checklist
-
-## Linux
+Exemplo:
 
 ```text
-[ ] Python instalado
-[ ] pip instalado
-[ ] python3-venv instalado
-[ ] FFmpeg instalado
-[ ] Projeto clonado
-[ ] .venv criado
-[ ] .venv ativado
-[ ] requirements.txt instalado
-[ ] Flask funcionando
-[ ] yt-dlp funcionando
-[ ] Aplicação iniciada
-```
+FFmpeg não encontrado.
 
-## Windows
-
-```text
-[ ] Python instalado
-[ ] Python adicionado ao PATH
-[ ] FFmpeg instalado
-[ ] FFmpeg adicionado ao PATH
-[ ] Projeto clonado
-[ ] .venv criado
-[ ] Ambiente ativado
-[ ] requirements.txt instalado
-[ ] Aplicação iniciada
-```
-
-## macOS
-
-```text
-[ ] Python instalado
-[ ] Homebrew disponível, se utilizado
-[ ] FFmpeg instalado
-[ ] Projeto clonado
-[ ] .venv criado
-[ ] Ambiente ativado
-[ ] requirements.txt instalado
-[ ] Aplicação iniciada
+Instale o FFmpeg para utilizar determinados formatos.
 ```
 
 ---
 
-# 🐛 Solução de problemas
+# 🧪 Verificação do ambiente
 
-## `python: command not found`
+O backend pode verificar:
 
-Tente:
+```text
+Python
+  │
+  ├── Flask
+  │
+  ├── yt-dlp
+  │
+  └── FFmpeg
+```
+
+O endpoint:
+
+```http
+GET /api/health
+```
+
+pode retornar o estado desses componentes.
+
+---
+
+# ❌ Tratamento de erros
+
+A aplicação deve converter erros técnicos em mensagens compreensíveis.
+
+## URL inválida
+
+```text
+Não foi possível processar esta URL.
+Verifique o endereço informado.
+```
+
+## FFmpeg ausente
+
+```text
+FFmpeg não encontrado.
+Instale o FFmpeg para utilizar este formato.
+```
+
+## yt-dlp ausente
+
+```text
+yt-dlp não encontrado.
+Verifique a instalação das dependências.
+```
+
+## Conteúdo indisponível
+
+```text
+O conteúdo não está disponível ou não pôde ser acessado.
+```
+
+## Download interrompido
+
+```text
+O download foi interrompido.
+Você pode tentar novamente.
+```
+
+---
+
+# 🛠️ Solução de problemas
+
+## Python não encontrado
+
+Linux/macOS:
 
 ```bash
 python3 --version
 ```
 
-Se funcionar:
+Windows:
+
+```powershell
+python --version
+```
+
+Instale Python caso o comando não exista.
+
+---
+
+## pip não encontrado
+
+Linux/macOS:
 
 ```bash
-python3 -m venv .venv
+python3 -m pip --version
+```
+
+Windows:
+
+```powershell
+python -m pip --version
 ```
 
 ---
 
-## `pip: command not found`
+## yt-dlp não encontrado
 
-Utilize:
+Dentro do ambiente virtual:
 
 ```bash
-python -m pip
+pip install yt-dlp
 ```
 
-ou:
+Teste:
 
 ```bash
-python3 -m pip
+yt-dlp --version
 ```
 
 ---
 
-## `ffmpeg: command not found`
+## Flask não encontrado
 
-Instale o FFmpeg e confirme que ele está no `PATH`.
+```bash
+pip install Flask
+```
 
-Depois reinicie o terminal.
+Ou:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## FFmpeg não encontrado
 
 Teste:
 
@@ -1222,77 +1221,22 @@ Teste:
 ffmpeg -version
 ```
 
----
-
-## Windows não reconhece FFmpeg
-
-Verifique:
-
-```powershell
-where.exe ffmpeg
-```
-
-Se nenhum caminho aparecer, o Windows não está encontrando o executável.
-
-Adicione a pasta que contém `ffmpeg.exe` ao `PATH` e abra um novo terminal.
-
----
-
-## PowerShell bloqueando `.venv`
-
-Em vez de ativar:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-execute diretamente:
-
-```powershell
-.venv\Scripts\python.exe backend\app.py
-```
-
----
-
-## Erro ao instalar dependências
-
-Atualize o pip:
-
-```bash
-python -m pip install --upgrade pip
-```
-
-Depois:
-
-```bash
-python -m pip install -r backend/requirements.txt
-```
+Se falhar, instale o FFmpeg conforme o seu sistema operacional.
 
 ---
 
 ## Porta 5000 ocupada
 
-Se a porta estiver sendo utilizada por outro programa, altere:
+Altere:
 
 ```python
 app.run(
     host="127.0.0.1",
-    port=5000,
-    debug=True
+    port=5001
 )
 ```
 
-para:
-
-```python
-app.run(
-    host="127.0.0.1",
-    port=5001,
-    debug=True
-)
-```
-
-Então utilize:
+Depois acesse:
 
 ```text
 http://127.0.0.1:5001
@@ -1300,481 +1244,684 @@ http://127.0.0.1:5001
 
 ---
 
-# 🔐 Segurança
+## PowerShell bloqueando o ambiente virtual
 
-O projeto foi desenvolvido para uso local.
+Execute:
 
-## Recomendações
-
-Não exponha diretamente:
-
-```text
-0.0.0.0:5000
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-para a Internet.
-
-Não coloque a aplicação diretamente atrás de um domínio público sem implementar:
-
-* autenticação;
-* autorização;
-* HTTPS;
-* rate limiting;
-* validação rigorosa;
-* controle de processos;
-* limites de tamanho;
-* logs;
-* proteção contra abuso.
-
----
-
-# 🧹 `.gitignore`
-
-Recomenda-se utilizar:
-
-```gitignore
-# Ambiente virtual
-.venv/
-venv/
-
-# Python
-__pycache__/
-*.py[cod]
-
-# Logs
-*.log
-
-# Downloads
-downloads/
-Downloads_YTDLP/
-
-# Sistema operacional
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Testes
-.pytest_cache/
-
-# Ambiente
-.env
-```
-
----
-
-# 🧪 Testes futuros
-
-O projeto pode evoluir para uma estrutura de testes:
-
-```text
-tests/
-├── test_api.py
-├── test_downloader.py
-├── test_validation.py
-└── test_health.py
-```
-
-Exemplo:
-
-```text
-Teste
- │
- ├── URL válida
- │      └── deve criar job
- │
- ├── URL vazia
- │      └── deve retornar 400
- │
- ├── formato inválido
- │      └── deve retornar 400
- │
- ├── qualidade inválida
- │      └── deve retornar 400
- │
- └── FFmpeg
-        └── deve detectar instalação
-```
-
----
-
-# 🧱 Melhorias arquiteturais futuras
-
-A implementação inicial utiliza `threading` para manter o projeto simples.
-
-Para uma versão mais robusta, recomenda-se separar:
-
-```text
-Frontend
-    │
-    ▼
-Flask API
-    │
-    ▼
-Job Manager
-    │
-    ├── Queue
-    │
-    ├── Worker 1
-    ├── Worker 2
-    └── Worker 3
-            │
-            ▼
-          yt-dlp
-            │
-            ▼
-          FFmpeg
-```
-
-Uma futura versão poderia utilizar:
-
-```text
-Redis
-Celery / RQ
-SQLite
-WebSocket / SSE
-```
-
-para gerenciamento de tarefas e progresso.
-
----
-
-# 📈 Roadmap
-
-## v0.1 — MVP
-
-* [x] Interface
-* [x] Flask
-* [x] yt-dlp
-* [x] FFmpeg
-* [x] MP4
-* [x] MP3
-* [x] Qualidade
-* [x] Status
-* [x] Pasta automática
-
-## v0.2 — UX
-
-* [ ] Preview
-* [ ] Thumbnail
-* [ ] Informações do vídeo
-* [ ] Histórico
-* [ ] Lista de downloads
-* [ ] Cancelamento
-
-## v0.3 — Gerenciador
-
-* [ ] Fila
-* [ ] Downloads simultâneos
-* [ ] Retry automático
-* [ ] Logs
-* [ ] Persistência SQLite
-
-## v0.4 — Desktop
-
-* [ ] Windows `.exe`
-* [ ] Linux AppImage
-* [ ] macOS `.app`
-* [ ] Atalho no menu
-* [ ] Ícone
-* [ ] Inicialização simplificada
-
-## v1.0
-
-* [ ] Interface completa
-* [ ] Configurações
-* [ ] Gerenciamento de downloads
-* [ ] Atualizações
-* [ ] Testes
-* [ ] Documentação completa
-
----
-
-# 📦 Possível versão desktop
-
-No futuro, o projeto pode ser empacotado como aplicativo.
-
-Arquitetura:
-
-```text
-┌───────────────────────────────┐
-│       yt-dlp Local             │
-│       Desktop App              │
-│                               │
-│  ┌─────────────────────────┐  │
-│  │       Interface         │  │
-│  │         WebView         │  │
-│  └────────────┬────────────┘  │
-│               │               │
-│  ┌────────────▼────────────┐  │
-│  │       Flask/Python      │  │
-│  └────────────┬────────────┘  │
-│               │               │
-│       ┌───────┴───────┐       │
-│       ▼               ▼       │
-│    yt-dlp          FFmpeg     │
-│                               │
-└───────────────────────────────┘
-```
-
-Tecnologias possíveis:
-
-* PyInstaller
-* Tauri
-* Electron
-* PyWebView
-
-Para manter o projeto leve, uma alternativa interessante é **PyInstaller + PyWebView**.
-
----
-
-# 🧑‍💻 Desenvolvimento
-
-Clone o projeto:
-
-```bash
-git clone <URL_DO_REPOSITORIO>
-cd yt-dlp-local
-```
-
-Crie o ambiente:
-
-```bash
-python -m venv .venv
-```
-
-Ative:
-
-### Linux/macOS
-
-```bash
-source .venv/bin/activate
-```
-
-### Windows
+Depois:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-Instale:
+---
+
+# 🧹 Recriando o ambiente virtual
+
+## Linux/macOS
 
 ```bash
-pip install -r backend/requirements.txt
+deactivate
+rm -rf .venv
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Execute:
+## Windows
 
-```bash
-python backend/app.py
+```powershell
+deactivate
+Remove-Item -Recurse -Force .venv
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
 ---
 
-# 📐 Convenções de código
+# 📋 requirements.txt
 
-## Python
-
-Seguir:
+Exemplo mínimo:
 
 ```text
-PEP 8
+Flask>=3.0
+yt-dlp
 ```
 
-Preferir:
+Para testes:
 
-```python
-def start_download(url, format_type, quality):
-    ...
+```text
+pytest
 ```
 
-em vez de funções excessivamente grandes.
+Um `requirements.txt` inicial:
+
+```text
+Flask>=3.0
+yt-dlp
+pytest
+```
+
+Dependências adicionais podem ser incluídas conforme o backend evoluir.
 
 ---
 
-## JavaScript
+# 🧪 Testes
 
-Utilizar:
+Os testes podem ser executados com:
+
+```bash
+pytest
+```
+
+Estrutura:
+
+```text
+tests/
+├── test_api.py
+└── test_downloader.py
+```
+
+## Categorias recomendadas
+
+### API
+
+- Health check.
+- URL vazia.
+- URL inválida.
+- Formato inválido.
+- Qualidade inválida.
+- Criação de job.
+- Consulta de status.
+
+### Downloader
+
+- Inicialização.
+- Diretório de download.
+- Detecção do yt-dlp.
+- Detecção do FFmpeg.
+- Tratamento de erro.
+- Atualização de progresso.
+
+---
+
+# ⚡ Performance
+
+A interface deve priorizar animações eficientes.
+
+Para os elementos Slime, dê preferência a:
+
+```css
+transform
+opacity
+```
+
+em vez de alterar constantemente:
+
+```css
+top
+left
+width
+height
+```
+
+Exemplo:
+
+```css
+.blob {
+    will-change: transform;
+}
+```
+
+A aplicação também permite desligar completamente a animação.
+
+Isso ajuda em:
+
+- notebooks;
+- celulares;
+- dispositivos com bateria limitada;
+- computadores mais antigos;
+- usuários que preferem uma interface estática.
+
+---
+
+# ♿ Acessibilidade
+
+A interface deve respeitar:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+```
+
+Também são recomendados:
+
+- contraste adequado;
+- foco visível;
+- navegação por teclado;
+- `aria-label` em controles;
+- textos claros;
+- botões com estados visuais;
+- mensagens de erro compreensíveis.
+
+---
+
+# 📱 Responsividade
+
+A interface deve funcionar em:
+
+```text
+Desktop
+├── 1920px
+├── 1440px
+└── 1024px
+
+Tablet
+├── 768px
+└── 600px
+
+Mobile
+├── 480px
+└── 360px
+```
+
+Em telas pequenas:
+
+- formulário passa para uma coluna;
+- botões ocupam maior área;
+- cards se adaptam;
+- textos são redimensionados;
+- elementos decorativos podem ser reduzidos;
+- controles continuam acessíveis.
+
+---
+
+# 💾 Preferências do usuário
+
+Preferências visuais podem ser armazenadas no navegador.
+
+Exemplo:
 
 ```javascript
-const
-let
-async
-await
+localStorage.setItem("theme", "dark");
+localStorage.setItem("slimeAnimation", "true");
 ```
 
-Evitar variáveis globais desnecessárias.
+Ao carregar:
+
+```javascript
+const theme = localStorage.getItem("theme");
+const slimeAnimation = localStorage.getItem("slimeAnimation");
+```
+
+O comportamento padrão recomendado é:
+
+```text
+Tema:
+→ seguir preferência salva
+→ caso não exista, usar preferência do sistema
+
+Slime:
+→ ativado
+```
 
 ---
 
-## Git
+# 🎨 Organização do CSS
 
-Sugestão:
-
-```text
-main
-│
-├── develop
-│
-├── feature/*
-├── fix/*
-└── release/*
-```
-
-Commits:
+Uma organização recomendada:
 
 ```text
-feat: adiciona suporte a playlists
-fix: corrige validação da URL
-docs: atualiza README
-refactor: reorganiza downloader
-test: adiciona testes da API
+style.css
+│
+├── Variáveis
+├── Reset
+├── Base
+├── Background
+├── Slime
+├── Header
+├── Cards
+├── Formulário
+├── Inputs
+├── Selects
+├── Buttons
+├── Status
+├── Progress
+├── Theme
+├── Animation Toggle
+├── Responsive
+└── Accessibility
 ```
+
+Isso facilita a manutenção da identidade visual.
+
+---
+
+# 🧱 Organização do JavaScript
+
+O `app.js` pode ser dividido conceitualmente em:
+
+```text
+app.js
+│
+├── Inicialização
+├── Tema
+├── Animação
+├── Formulário
+├── Validação
+├── API
+├── Download
+├── Status
+└── Feedback
+```
+
+---
+
+# 🔄 Ciclo de vida de um download
+
+```text
+           ┌──────────────┐
+           │    QUEUED    │
+           └──────┬───────┘
+                  │
+                  ▼
+           ┌──────────────┐
+           │   STARTING   │
+           └──────┬───────┘
+                  │
+                  ▼
+           ┌──────────────┐
+           │  DOWNLOADING │
+           └──────┬───────┘
+                  │
+                  ▼
+           ┌──────────────┐
+           │  PROCESSING  │
+           └──────┬───────┘
+                  │
+            ┌─────┴─────┐
+            ▼           ▼
+     ┌────────────┐ ┌────────────┐
+     │ COMPLETED  │ │   ERROR    │
+     └────────────┘ └────────────┘
+```
+
+---
+
+# 📊 Progresso
+
+O frontend pode apresentar:
+
+```text
+Download
+██████████████░░░░░░ 72%
+
+Velocidade:
+4.2 MiB/s
+
+Restante:
+00:31
+```
+
+Quando finalizado:
+
+```text
+✓ Download concluído
+
+Arquivo salvo em:
+Downloads_YTDLP/
+```
+
+---
+
+# 📸 Screenshots
+
+As imagens da documentação podem ficar em:
+
+```text
+docs/screenshots/
+├── dark.png
+├── light.png
+└── slime.png
+```
+
+Exemplo:
+
+## 🌙 Tema escuro
+
+![yt-dlp Local - Dark Mode](docs/screenshots/dark.png)
+
+## ☀️ Tema claro
+
+![yt-dlp Local - Light Mode](docs/screenshots/light.png)
+
+## 🫧 Slime / Lava Lamp
+
+![yt-dlp Local - Slime](docs/screenshots/slime.png)
+
+> As imagens acima são opcionais. Adicione os arquivos ao repositório para
+> que apareçam no GitHub.
+
+---
+
+# 🗺️ Roadmap
+
+## Interface
+
+- [x] Interface web básica
+- [x] Tema claro
+- [x] Tema escuro
+- [x] Identidade visual Neon
+- [x] Paleta personalizada
+- [x] Fundo Slime
+- [x] Controle de animação
+- [x] Persistência de preferências
+- [ ] Preview da mídia
+- [ ] Thumbnail
+- [ ] Informações do vídeo
+- [ ] Histórico
+- [ ] Fila visual
+- [ ] Botão para abrir diretório
+
+## Download
+
+- [x] MP4
+- [x] MP3
+- [x] Seleção de qualidade
+- [ ] WebM
+- [ ] M4A
+- [ ] MKV
+- [ ] WAV
+- [ ] OGG
+- [ ] Seleção de codec
+- [ ] Seleção de FPS
+- [ ] Seleção de bitrate
+
+## Backend
+
+- [x] API básica
+- [x] Integração yt-dlp
+- [x] Diretório automático
+- [x] Health check
+- [ ] Fila de downloads
+- [ ] Cancelamento
+- [ ] Downloads simultâneos
+- [ ] WebSocket
+- [ ] Logs estruturados
+- [ ] Sistema de jobs persistente
+
+## Qualidade de software
+
+- [ ] Testes unitários completos
+- [ ] Testes de integração
+- [ ] CI/CD
+- [ ] Lint
+- [ ] Formatação automática
+- [ ] Empacotamento
+- [ ] Instalador para Windows
+- [ ] AppImage para Linux
+- [ ] Aplicativo macOS
+
+---
+
+# 🚀 Futuras versões
+
+## v0.1 — MVP
+
+- Interface básica.
+- Flask.
+- yt-dlp.
+- MP4.
+- MP3.
+- Qualidade.
+- Download local.
+
+## v0.2 — UI
+
+- Tema claro.
+- Tema escuro.
+- Nova identidade visual.
+- Slime animado.
+- Controle de animação.
+- Responsividade.
+
+## v0.3 — Download Manager
+
+- Fila.
+- Progresso.
+- Cancelamento.
+- Histórico.
+- Downloads simultâneos.
+
+## v0.4 — Informações da mídia
+
+- Thumbnail.
+- Título.
+- Duração.
+- Tamanho estimado.
+- Formatos disponíveis.
+
+## v1.0 — Release estável
+
+- Instaladores.
+- Testes completos.
+- Documentação.
+- Melhor tratamento de erros.
+- Empacotamento multiplataforma.
 
 ---
 
 # 🤝 Contribuição
 
-1. Faça um fork.
-2. Crie uma branch.
+Contribuições são bem-vindas.
+
+## 1. Faça um fork
+
+Crie um fork do projeto.
+
+## 2. Clone
 
 ```bash
-git checkout -b feature/nova-funcionalidade
+git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
 ```
 
-3. Faça as alterações.
-4. Teste.
-5. Faça commit.
+## 3. Crie uma branch
 
 ```bash
+git checkout -b feature/minha-feature
+```
+
+## 4. Faça as alterações
+
+Desenvolva e teste a funcionalidade.
+
+## 5. Execute os testes
+
+```bash
+pytest
+```
+
+## 6. Commit
+
+```bash
+git add .
 git commit -m "feat: adiciona nova funcionalidade"
 ```
 
-6. Envie a branch.
+## 7. Push
 
 ```bash
-git push origin feature/nova-funcionalidade
+git push origin feature/minha-feature
 ```
 
-7. Abra um Pull Request.
+Depois abra um Pull Request.
 
 ---
 
-# 📝 Licença
+# 📝 Convenção de commits
 
-Este projeto pode ser distribuído sob a licença MIT.
-
-Exemplo:
+Sugestão baseada em Conventional Commits:
 
 ```text
-MIT License
-
-Copyright (c) 2026
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files, to deal in the Software
-without restriction, including without limitation the rights to use, copy,
-modify, merge, publish, distribute, sublicense, and/or sell copies of the
-Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+feat: nova funcionalidade
+fix: correção de bug
+docs: documentação
+style: alterações visuais
+refactor: refatoração
+test: testes
+chore: manutenção
+perf: melhoria de performance
 ```
 
----
-
-# ⚠️ Aviso de uso
-
-O `yt-dlp Local` é uma interface para uma ferramenta de download.
-
-O usuário é responsável por:
-
-* possuir autorização para baixar o conteúdo;
-* respeitar direitos autorais;
-* respeitar os termos de uso dos serviços utilizados;
-* utilizar o software de maneira legal;
-* não utilizar a aplicação para contornar mecanismos de proteção ou restrições de acesso.
-
-O projeto não concede direitos sobre conteúdos de terceiros.
-
----
-
-# 📚 Documentação técnica
-
-Para informações atualizadas sobre o `yt-dlp`, consulte a documentação oficial do projeto.
-
-Para ambientes virtuais Python, consulte a documentação oficial do `venv`.
-
-Para FFmpeg, consulte a documentação oficial do projeto.
-
----
-
-# ⭐ Resumo rápido
-
-Depois de instalar Python e FFmpeg:
-
-### Linux/macOS
+Exemplos:
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
-cd yt-dlp-local
-
-python3 -m venv .venv
-source .venv/bin/activate
-
-python -m pip install --upgrade pip
-python -m pip install -r backend/requirements.txt
-
-python backend/app.py
+git commit -m "feat: adiciona tema escuro"
 ```
 
-### Windows
-
-```powershell
-git clone <URL_DO_REPOSITORIO>
-cd yt-dlp-local
-
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-
-python -m pip install --upgrade pip
-python -m pip install -r backend\requirements.txt
-
-python backend\app.py
+```bash
+git commit -m "fix: corrige progresso do download"
 ```
 
-Depois:
-
-```text
-http://127.0.0.1:5000
+```bash
+git commit -m "style: melhora animação slime"
 ```
 
 ---
 
-# 🚀 Resultado
+# 🐛 Reportando problemas
 
-Ao final da instalação, o usuário terá:
+Ao abrir uma issue, informe:
 
 ```text
-                    yt-dlp Local
-                         │
-                         ▼
-                ┌─────────────────┐
-                │ Interface Web   │
-                └────────┬────────┘
-                         │
-               ┌─────────┴─────────┐
-               │                   │
-               ▼                   ▼
-             MP4                  MP3
-               │                   │
-               └─────────┬─────────┘
-                         ▼
-                    FFmpeg
-                         │
-                         ▼
-                 Downloads_YTDLP
+Sistema operacional:
+Versão do Python:
+Versão do yt-dlp:
+Versão do FFmpeg:
+Versão do projeto:
+
+Descrição:
+
+Passos para reproduzir:
+
+Resultado esperado:
+
+Resultado obtido:
+
+Mensagem de erro:
 ```
 
-**Projeto local, simples, multiplataforma e preparado para evoluir para um gerenciador completo de downloads.**
+Nunca publique senhas, tokens, cookies ou outras informações sensíveis.
+
+---
+
+# 🔐 Privacidade
+
+O projeto foi projetado para execução local.
+
+Os arquivos baixados são armazenados na máquina do usuário.
+
+O backend não precisa enviar os arquivos baixados para um servidor externo.
+
+Ainda assim, o comportamento final depende da implementação e das fontes
+utilizadas pelo usuário.
+
+---
+
+# ⚖️ Uso responsável
+
+O `yt-dlp Local` é uma interface para o `yt-dlp`.
+
+O usuário é responsável por utilizar a ferramenta de acordo com:
+
+- legislação aplicável;
+- direitos autorais;
+- termos de serviço das plataformas;
+- permissões necessárias para realizar downloads.
+
+Baixe somente conteúdos que você tenha autorização para baixar.
+
+O projeto não concede direitos sobre conteúdos protegidos por direitos
+autorais e não deve ser utilizado para burlar controles de acesso ou
+restrições aplicáveis.
+
+---
+
+# 📜 Licença
+
+Defina a licença do projeto no arquivo:
+
+```text
+LICENSE
+```
+
+Algumas opções comuns para software open-source incluem:
+
+```text
+MIT
+Apache-2.0
+GPL-3.0
+```
+
+Escolha a licença de acordo com a forma como o projeto será distribuído e
+com as obrigações das dependências utilizadas.
+
+---
+
+# 📚 Referências
+
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp)
+- [Python](https://www.python.org/)
+- [Flask](https://flask.palletsprojects.com/)
+- [FFmpeg](https://ffmpeg.org/)
+
+---
+
+# ✦ yt-dlp Local
+
+```text
+             ╭─────────────────────╮
+             │      yt-dlp Local   │
+             ╰──────────┬──────────╯
+                        │
+            ┌───────────┴───────────┐
+            │                       │
+         Frontend                Backend
+            │                       │
+      HTML/CSS/JS                 Flask
+            │                       │
+            └───────────┬───────────┘
+                        │
+                      yt-dlp
+                        │
+                      FFmpeg
+                        │
+                        ▼
+                Downloads_YTDLP
+```
+
+### Desenvolvido com
+
+```text
+HTML
+CSS
+JavaScript
+Python
+Flask
+yt-dlp
+FFmpeg
+```
+
+**Uma interface simples para uma ferramenta poderosa.**
