@@ -517,7 +517,7 @@ ffmpeg -version
 ## 4. Clonar o projeto
 
 ```bash
-git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
+git clone https://github.com/Ivanzitus/Visual-para-o-YT-dlp
 ```
 
 ```bash
@@ -594,7 +594,7 @@ terminal.
 ## 3. Clonar o projeto
 
 ```powershell
-git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
+git clone https://github.com/Ivanzitus/Visual-para-o-YT-dlp
 ```
 
 ```powershell
@@ -684,7 +684,7 @@ ffmpeg -version
 ## 4. Clonar o projeto
 
 ```bash
-git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
+git clone https://github.com/Ivanzitus/Visual-para-o-YT-dlp
 ```
 
 ```bash
@@ -730,7 +730,7 @@ Se Python e FFmpeg já estiverem instalados:
 ## Linux/macOS
 
 ```bash
-git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
+git clone https://github.com/Ivanzitus/Visual-para-o-YT-dlp
 cd yt-dlp-local
 python3 -m venv .venv
 source .venv/bin/activate
@@ -741,7 +741,7 @@ python3 backend/app.py
 ## Windows
 
 ```powershell
-git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
+git clone https://github.com/Ivanzitus/Visual-para-o-YT-dlp
 cd yt-dlp-local
 python -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -1734,7 +1734,7 @@ Crie um fork do projeto.
 ## 2. Clone
 
 ```bash
-git clone https://github.com/SEU-USUARIO/yt-dlp-local.git
+git clone https://github.com/Ivanzitus/Visual-para-o-YT-dlp
 ```
 
 ## 3. Crie uma branch
